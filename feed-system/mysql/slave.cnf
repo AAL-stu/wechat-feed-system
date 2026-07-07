@@ -1,0 +1,17 @@
+[mysqld]
+character-set-server = utf8mb4
+collation-server = utf8mb4_unicode_ci
+default-authentication-plugin = mysql_native_password
+max_connections = 500
+
+# ---- day3-b 主从复制：从库角色 ----
+server-id = 2              # 从库 ID，不能和主库相同（否则复制冲突）
+relay-log = relay-bin      # 中继日志（从库收到 binlog 后存到这里）
+read-only = 1              # 只读模式（防止误写从库导致数据不一致）
+replicate-do-db = feed_db  # 只复制 feed_db
+
+[client]
+default-character-set = utf8mb4
+
+[mysql]
+default-character-set = utf8mb4
